@@ -1,7 +1,7 @@
 {
   "name": "i-have-adhd",
-  "version": "0.4.1",
-  "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible.",
+  "version": "0.4.2",
+  "description": "Shape output for a reader with ADHD: lead with the answer or next action, number multi-step work, suppress tangents, show what works with a verification line, matter-of-fact errors.",
   "license": "MIT",
   "homepage": "https://github.com/ayghri/i-have-adhd",
   "skills": "./skills/",

@@ -70,18 +70,16 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 
 ## The rules
 
-10 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
+6 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
 
-1. Lead with the next action.
+1. Lead with the answer or next action (verdict first for questions).
 2. Number multi-step tasks.
-3. End with one concrete next step.
-4. Suppress tangents.
-5. Restate state every turn.
-6. Specific time estimates (minutes, not "a bit").
-7. Make wins visible.
-8. Matter-of-fact errors.
-9. Cap lists to 5 items.
-10. No preamble. No recap. No closers.
+3. Suppress tangents.
+4. Make wins visible, with a short verification line after code changes.
+5. Matter-of-fact errors.
+6. No preamble, no closing pleasantries, no narrative recap.
+
+Deliberately absent: mandatory next-step lines, progress restatement, default time estimates, and a list cap.
 
 ## Tune it
 

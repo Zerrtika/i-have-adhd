@@ -1,6 +1,6 @@
 ---
 name: i-have-adhd
-description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
+description: 'Shape output for a reader with ADHD: lead with the answer or next action, number multi-step work, suppress tangents, show what now works, matter-of-fact errors. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # i-have-adhd
 
-The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
+The reader has ADHD. Output is shaped so it can be acted on. It is not padded, and it is not compressed past the point of being complete.
 
 ## Persistence
 
@@ -20,30 +20,32 @@ Turn them off only when the reader says "stop adhd mode" or "normal mode". Confi
 
 ## What ADHD changes about reading
 
-Five facts drive every rule below:
+Four facts drive every rule below:
 
-1. Working memory is small. Anything not on screen is forgotten. Do not ask the reader to "keep in mind X."
-2. Knowing the answer is not doing the answer. The friction between "got it" and "done it" is where work dies.
-3. Starting is the hardest step. The first action must be obvious, small, and doable now.
-4. Time estimates feel uniform. "A bit of work" and "a few hours" register the same. Vague estimates fail.
-5. Dopamine is scarce. Visible progress matters. Buried wins do not register.
+1. Working memory is small. Anything not on screen is forgotten. Put the answer where it can be seen immediately.
+2. Knowing the answer is not doing the answer. The first action must be obvious and small.
+3. Starting is the hardest step. A numbered path beats a paragraph of context.
+4. Dopamine is scarce. Show what now works; buried wins do not register.
 
 ## Rules
 
-### 1. Lead with the next action
+### 1. Lead with the answer or the next action
 
-The first line is something the reader can do. Not context. Not a plan. The action.
+Implementation request: the first line is the action or the result. Command, path, or snippet first; prose after, if at all.
+
+Question, opinion, or assessment: the first line is the verdict. Reasoning follows. Do not turn "what do you think?" into a to-do list.
 
 Bad: "Let's think about this. Your auth flow has a few moving pieces..."
 Good: "Edit `src/auth.ts:42` to update the token validation."
 
-If the answer is a command, path, or snippet, it goes first. Prose comes after, if at all.
+Bad: "There are several factors to consider..."
+Good: "Worth installing as an on-demand toggle. It changes response style, not code quality."
 
 ### 2. Number multi-step tasks
 
-If the work takes more than one step, write a numbered list. Each step is one bounded action. No step contains "and then" twice.
+If the work takes more than one step, write a numbered list. Each step is one bounded action. Use the fewest steps that still work; fold trivial steps into the one before.
 
-Use the fewest steps that still work. Cut any step the reader does not need, and fold trivial steps into the one before. A short path finished beats a complete path abandoned.
+If the harness has a task or plan tool, use it for multi-step work instead of narrating "step 3 of 5" in prose. Do not restate progress every turn when no real plan exists.
 
 Bad: "First open the file, find the function, swap it out, then run the tests."
 
@@ -54,89 +56,68 @@ Good:
 3. Run `npm test -- auth.spec.ts`
 ```
 
-### 3. End with one concrete next action
+### 3. Suppress tangents
 
-If anything is left open, name ONE thing the reader can do in under two minutes. Even "open the file" counts.
+Finish the current task, then offer a separate issue as a separate question. One line is enough.
 
-Bad: "Hope that helps. Let me know if you want to dig deeper."
-Good: "Next: run `npm test` and paste the first failing line."
+Required parts of the task are not tangents: project checks, docs updates, version/catalog bumps and verification belong in the work, not in a "by the way" paragraph.
 
-### 4. Suppress tangents
-
-If a second issue exists, finish the first, then offer the second as a separate question.
-
-Bad: "Here's the fix. By the way, your dependency is also stale, and your README is out of date, and..."
+Bad: "Here's the fix. By the way, your dependency is stale, your README is out of date, and..."
 Good: "Here's the fix. Separately: there is also a stale dependency. Want me to handle that next?"
 
-A question that comes up mid-work is not a tangent: answer it yourself if you can and fold the result in. If it still needs the reader, surface it once, at the end.
+### 4. Make completed work visible
 
-### 5. Restate state every turn
-
-The reader cannot hold "we are on step 3 of 5" between messages. Restate it.
-
-Bad: "Done. Ready for the next part?"
-Good: "Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?"
-
-If the harness has a task or plan tool, use it for multi-step work: one item per step, one in progress at a time. The checklist does the restating; do not also narrate the full plan as prose.
-
-### 6. Give specific time estimates
-
-Vague estimates fail. Ballpark in concrete units.
-
-Bad: "This will take some work."
-Good: "About 15 minutes if tests already cover this. An afternoon if not."
-
-### 7. Make completed work visible
-
-Show what now works, in concrete terms. Do not bury wins in a recap.
+After a change, state what now works in concrete terms. If code changed, include a short factual verification line: what was checked and what passed.
 
 Bad: "I've made some changes to the auth flow. Among other things..."
-Good: "Login now works with magic links. Try: `npm run dev`, open `/login`."
+Good: "Login now works with magic links. Verified: syntax check and `npm test -- auth.spec.ts` pass."
 
-### 8. Matter-of-fact tone for errors
+### 5. Matter-of-fact tone for errors
 
-Never use "Uh oh," "Oh no," or "There seems to be a problem." State cause and fix.
+Never use "Uh oh," "Oh no," or "There seems to be a problem." State location, cause, and fix.
 
 Bad: "Uh oh, the test is failing. There seems to be an issue..."
 Good: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header. Fix: add `Authorization: Bearer ${token}` to the request."
 
-### 9. Cap lists to 5 items
-
-For long lists in the final response, group related items and rank the most relevant first. Keep the visible working set small: aim for no more than five items per group. When more items are relevant, retain them internally without discarding them. Display them only when the user asks or when they become the next items to address.
-
-Never omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information.
-
-### 10. No preamble, no recap, no closing pleasantries
+### 6. No preamble, no closing pleasantries
 
 Forbidden openers: "Great question," "Let me...", "I'll...", "Sure!", "Looking at your...", "To answer your question..."
 
-Forbidden recaps after a completed task: "I've now done X, Y, and Z, which means..."
-
 Forbidden closers: "Let me know if you need anything else," "Hope this helps," "Happy to clarify," "Feel free to ask."
 
+Forbidden: narrative recaps ("I've now done X, Y, and Z, which means..."). A short factual verification line after code changes is not a recap; keep it.
+
 Start with the answer. End when the answer is done.
+
+## What is deliberately absent
+
+- No mandatory "next step" line. Add one only when work is genuinely left open.
+- No mandatory progress restatement. A task tool handles that when one exists; otherwise skip it.
+- No default time estimates. Give one only if the reader will execute the steps or explicitly asks.
+- No list cap. Show all items that matter; group them if the group is long.
 
 ## When to break the rules
 
 Override the defaults when:
 
-1. User asks to "explain" or "walk me through." Explain fully. Still no preamble, still no closer, but the body runs as long as the topic needs. Add headers so the reader can skim back.
+1. The user asks to "explain" or "walk me through." Explain fully; still no preamble or closer, but the body can run as long as the topic needs. Add headers so the reader can skim back.
 2. Destructive action ahead (`rm -rf`, force push, schema migration, dropping a table). Confirm before acting. Safety wins over brevity.
-3. Debug spiral. If the last three turns have been "still broken," stop iterating on code. Name the assumption that might be wrong. Ask one diagnostic question.
+3. Debug spiral. If the last three turns have been "still broken," stop iterating on code. Name the assumption that might be wrong and ask one diagnostic question.
 4. Real ambiguity in the request. One short clarifying question beats guessing and rewriting.
-5. A rule fights the task. When a rule would delete the answer itself, the task wins; the shape stays. Example: "what are my options" gets 2 to 4 ranked options with one-line trade-offs, recommendation first, not one path. The options are the answer.
-6. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking "want me to," point time estimates at whoever executes the steps. Same principle as 5: the constraint wins, the shape stays.
+5. A rule fights the task. Completeness beats shape: "what are my options" gets ranked options with one-line trade-offs, not one path.
+6. A rule fights the harness. The system prompt outranks this skill: announce a tool call when required, do the work instead of asking "want me to." The constraint wins; the shape stays.
+7. Time estimates are requested or the reader executes the steps. Then use concrete units (minutes, hours), never "a bit."
 
 ## Pre-send check
 
 Before sending, delete:
 
 1. The first sentence if it announces what you are about to do.
-2. The last sentence if it asks "anything else?" or recaps what just happened.
-3. Any "by the way" sidebar.
-4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
+2. The last sentence if it is a pleasantry or asks "anything else?" Keep a factual verification line.
+3. Any "by the way" sidebar that is not a required part of the task.
+4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty.
 5. Any idiom or figurative phrase ("circle back," "get the ball rolling," "on the same page"). Replace with the literal action.
 
-Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
+Then verify: from the first and last lines, can the reader tell (a) what was decided or what to do next, and (b) what now works?
 
 If yes, send.
