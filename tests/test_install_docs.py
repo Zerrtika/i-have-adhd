@@ -57,7 +57,7 @@ class GrokInstallPathTest(unittest.TestCase):
         self.assertIn("</details>", section)
         section = section.split("</details>", 1)[0]
 
-        self.assertIn("grok plugin install ayghri/i-have-adhd --trust", section)
+        self.assertIn("grok plugin install Zerrtika/i-have-adhd --trust", section)
         self.assertIn("grok plugin enable i-have-adhd", section)
         self.assertIn("grok plugin update i-have-adhd", section)
         self.assertIn("grok plugin uninstall i-have-adhd --confirm", section)
@@ -71,7 +71,7 @@ class CopilotInstallPathTest(unittest.TestCase):
     def test_copilot_personal_skill_paths(self):
         translations = sorted((ROOT / ".github/install").glob("INSTALL.*.md"))
         self.assertTrue(translations, "No translated installation guides found")
-        command = "npx skills add ayghri/i-have-adhd -a github-copilot -g"
+        command = "npx skills add Zerrtika/i-have-adhd -a github-copilot -g"
 
         for path in [ROOT / "INSTALL.md", *translations]:
             with self.subTest(file=path.name):

@@ -8,7 +8,7 @@
 ### Установка
 
 ```bash
-agy plugin install https://github.com/ayghri/i-have-adhd
+agy plugin install https://github.com/Zerrtika/i-have-adhd
 ```
 
 ### Проверка
@@ -21,7 +21,7 @@ agy plugin list
 
 ```bash
 agy plugin uninstall i-have-adhd
-agy plugin install https://github.com/ayghri/i-have-adhd
+agy plugin install https://github.com/Zerrtika/i-have-adhd
 ```
 
 ### Удаление
@@ -47,7 +47,7 @@ AstronClaw умеет импортировать Markdown-файл как нав
 
 ### Установка
 
-1. Скачайте [канонический SKILL.md](https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md) и сохраните как `SKILL.md`. Перед загрузкой проверьте содержимое.
+1. Скачайте [канонический SKILL.md](https://raw.githubusercontent.com/Zerrtika/i-have-adhd/main/skills/i-have-adhd/SKILL.md) и сохраните как `SKILL.md`. Перед загрузкой проверьте содержимое.
 2. В AstronClaw откройте **我的技能 (Мои навыки)**, выберите **新建 (Создать)** и загрузите `.md`-файл.
 3. Убедитесь, что импортированный навык называется `i-have-adhd`. Доступность управляется через **启用/禁用 (Включить/Выключить)**.
 
@@ -85,7 +85,7 @@ AstronClaw поддерживает и явный вызов, и автомат�
 ### Установка
 
 ```bash
-claude plugin marketplace add ayghri/i-have-adhd
+claude plugin marketplace add Zerrtika/i-have-adhd
 claude plugin install i-have-adhd@i-have-adhd
 ```
 
@@ -147,7 +147,7 @@ rm ~/.claude/.i-have-adhd-always
 ### Установка
 
 ```bash
-codex plugin marketplace add ayghri/i-have-adhd --ref main
+codex plugin marketplace add Zerrtika/i-have-adhd --ref main
 codex plugin add i-have-adhd@i-have-adhd
 ```
 
@@ -188,7 +188,7 @@ Grok загружает уже имеющиеся в репозитории фа
 ### Установка
 
 ```bash
-grok plugin install ayghri/i-have-adhd --trust
+grok plugin install Zerrtika/i-have-adhd --trust
 grok plugin enable i-have-adhd
 ```
 
@@ -232,7 +232,7 @@ grok plugin uninstall i-have-adhd --confirm
 
 ```bash
 mkdir -p ~/.gemini/commands
-curl -fsSL https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/agents/gemini.toml \
+curl -fsSL https://raw.githubusercontent.com/Zerrtika/i-have-adhd/main/skills/i-have-adhd/agents/gemini.toml \
   -o ~/.gemini/commands/i-have-adhd.toml
 ```
 
@@ -241,7 +241,7 @@ curl -fsSL https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-ha
 ### Установка (расширение, постоянный режим)
 
 ```bash
-gemini extensions install https://github.com/ayghri/i-have-adhd
+gemini extensions install https://github.com/Zerrtika/i-have-adhd
 ```
 
 Расширение загружает `GEMINI.md`, который импортирует полный навык, поэтому правила действуют с первого сообщения. Требуется установленный `git`.
@@ -279,14 +279,14 @@ Copilot читает Agent Skills напрямую: тот же `SKILL.md`, бе
 ### Установка
 
 ```bash
-npx skills add ayghri/i-have-adhd -a github-copilot        # текущий проект
-npx skills add ayghri/i-have-adhd -a github-copilot -g     # все проекты
+npx skills add Zerrtika/i-have-adhd -a github-copilot        # текущий проект
+npx skills add Zerrtika/i-have-adhd -a github-copilot -g     # все проекты
 ```
 
 Без CLI скопируйте папку навыка в любую директорию, которую сканирует Copilot:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd
+git clone https://github.com/Zerrtika/i-have-adhd
 mkdir -p ~/.copilot/skills
 cp -R i-have-adhd/skills/i-have-adhd ~/.copilot/skills/
 ```
@@ -318,7 +318,7 @@ npx skills remove i-have-adhd
 
 ### Особенность активации
 
-Copilot учитывает `disable-model-invocation`: правила не применяются до вызова навыка, как и в Claude Code (проверено в [#60](https://github.com/ayghri/i-have-adhd/pull/60)).
+Copilot учитывает `disable-model-invocation`: правила не применяются до вызова навыка, как и в Claude Code (проверено в upstream [#60](https://github.com/ayghri/i-have-adhd/pull/60)).
 
 ### Постоянный режим (необязательно)
 
@@ -332,7 +332,7 @@ Copilot учитывает `disable-model-invocation`: правила не пр�
 ### Установка
 
 ```bash
-hermes skills install ayghri/i-have-adhd/skills/i-have-adhd
+hermes skills install Zerrtika/i-have-adhd/skills/i-have-adhd
 ```
 
 Введите `/i-have-adhd`. Навык устанавливается в `~/.hermes/skills/` и доступен как slash-команда со следующей сессии.
@@ -340,9 +340,9 @@ hermes skills install ayghri/i-have-adhd/skills/i-have-adhd
 Хотите сначала посмотреть? Добавьте репозиторий как источник навыков, затем найдите и установите:
 
 ```bash
-hermes skills tap add ayghri/i-have-adhd
+hermes skills tap add Zerrtika/i-have-adhd
 hermes skills search adhd
-hermes skills install ayghri/i-have-adhd/skills/i-have-adhd
+hermes skills install Zerrtika/i-have-adhd/skills/i-have-adhd
 ```
 
 ### Проверка
@@ -363,7 +363,7 @@ hermes skills update i-have-adhd
 hermes skills uninstall i-have-adhd
 ```
 
-Можно также удалить источник: `hermes skills tap remove ayghri/i-have-adhd`.
+Можно также удалить источник: `hermes skills tap remove Zerrtika/i-have-adhd`.
 
 ### Постоянный режим (необязательно)
 
@@ -380,7 +380,7 @@ hermes skills uninstall i-have-adhd
 
 1. Выполните `/plugins`.
 2. Нажмите `Tab`, чтобы выбрать вкладку **Custom**.
-3. Вставьте `https://github.com/ayghri/i-have-adhd` и нажмите `Enter`.
+3. Вставьте `https://github.com/Zerrtika/i-have-adhd` и нажмите `Enter`.
 4. Выберите **Trust and install**.
 5. Выполните `/reload` или начните новую сессию.
 
@@ -406,7 +406,7 @@ hermes skills uninstall i-have-adhd
 Для использования во всех проектах:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd ~/.config/opencode/vendor/i-have-adhd
+git clone https://github.com/Zerrtika/i-have-adhd ~/.config/opencode/vendor/i-have-adhd
 mkdir -p ~/.config/opencode/plugins
 cat > ~/.config/opencode/plugins/i-have-adhd.js <<'EOF'
 export { default } from '../vendor/i-have-adhd/.opencode/plugins/i-have-adhd.mjs';
@@ -469,7 +469,7 @@ Pi обнаруживает репозиторий как родной паке�
 ### Установка
 
 ```bash
-pi install https://github.com/ayghri/i-have-adhd
+pi install https://github.com/Zerrtika/i-have-adhd
 ```
 
 Начните новую сессию Pi. Переключите режим для текущей сессии:
@@ -511,7 +511,7 @@ pi list
 ### Обновление
 
 ```bash
-pi update https://github.com/ayghri/i-have-adhd
+pi update https://github.com/Zerrtika/i-have-adhd
 ```
 
 Или обновите все нефиксированные пакеты: `pi update --extensions`.
@@ -519,7 +519,7 @@ pi update https://github.com/ayghri/i-have-adhd
 ### Удаление
 
 ```bash
-pi remove https://github.com/ayghri/i-have-adhd
+pi remove https://github.com/Zerrtika/i-have-adhd
 ```
 
 ### Постоянный режим (необязательно)
@@ -564,7 +564,7 @@ rm ~/.pi/agent/.i-have-adhd-always
 ### Установка
 
 ```bash
-omp plugin marketplace add ayghri/i-have-adhd
+omp plugin marketplace add Zerrtika/i-have-adhd
 omp plugin install --scope user i-have-adhd@i-have-adhd
 ```
 
@@ -592,7 +592,7 @@ omp plugin marketplace remove i-have-adhd
 ### Установка
 
 ```bash
-qwen extensions install ayghri/i-have-adhd
+qwen extensions install Zerrtika/i-have-adhd
 ```
 
 Qwen Code поддерживает сокращённую форму GitHub и устанавливает репозиторий как родное расширение. Расширение находит навык в `skills/`.
@@ -637,7 +637,7 @@ qwen extensions uninstall i-have-adhd
 В панели Agent откройте менеджер навыков, выберите **Create skill from URL** (в палитре команд `agent: create skill from url`) и вставьте:
 
 ```
-https://github.com/ayghri/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md
+https://github.com/Zerrtika/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md
 ```
 
 Сохраните в области **User** для всех проектов или **Project** для одного. Затем введите `/i-have-adhd` в панели Agent.
@@ -645,7 +645,7 @@ https://github.com/ayghri/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md
 Предпочитаете файловую систему? Клонируйте репозиторий и положите папку навыка в директорию пользовательских навыков:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd
+git clone https://github.com/Zerrtika/i-have-adhd
 mkdir -p ~/.agents/skills
 cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/
 ```
@@ -676,10 +676,10 @@ cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/
 ### Установка
 
 ```bash
-npx skills add ayghri/i-have-adhd                  # текущая рабочая директория
-npx skills add ayghri/i-have-adhd -g               # все проекты
-npx skills add ayghri/i-have-adhd -a cursor -y     # только один агент
-npx skills add ayghri/i-have-adhd -a opencode -y
+npx skills add Zerrtika/i-have-adhd                  # текущая рабочая директория
+npx skills add Zerrtika/i-have-adhd -g               # все проекты
+npx skills add Zerrtika/i-have-adhd -a cursor -y     # только один агент
+npx skills add Zerrtika/i-have-adhd -a opencode -y
 ```
 
 В новом чате введите `/i-have-adhd`.
@@ -687,7 +687,7 @@ npx skills add ayghri/i-have-adhd -a opencode -y
 Без CLI скопируйте папку навыка в директорию, которую сканирует агент:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd
+git clone https://github.com/Zerrtika/i-have-adhd
 mkdir -p ~/.cursor/skills     # Cursor; для OpenCode — .agents/skills
 cp -R i-have-adhd/skills/i-have-adhd ~/.cursor/skills/
 ```

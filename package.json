@@ -1,9 +1,9 @@
 {
   "name": "i-have-adhd",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Shape output for a reader with ADHD: lead with the answer or next action, number multi-step work, suppress tangents, show what works with a verification line, matter-of-fact errors.",
   "license": "MIT",
-  "homepage": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/Zerrtika/i-have-adhd",
   "private": true,
   "keywords": ["pi-package"],
   "omp": {
